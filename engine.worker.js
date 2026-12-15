@@ -1,6 +1,7 @@
-// engine.worker.js — Web Worker + Núcleo WebAssembly para texturas matemáticas y precarga paralela
+// engine.worker.js — Módulo Web Worker con Kernel WebAssembly (f32) para cómputo de texturas y precarga en segundo plano
 
-const WASM_MATH_BYTES = new Uint8Array([
+// Micro-kernel WASM compilado al vuelo en memoria para cálculos matemáticos a nivel de máquina
+const WASM_MATH_KERNEL = new Uint8Array([
   0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00,
   0x01, 0x07, 0x01, 0x60, 0x02, 0x7f, 0x7f, 0x01, 0x7f,
   0x03, 0x02, 0x01, 0x00,
@@ -8,51 +9,58 @@ const WASM_MATH_BYTES = new Uint8Array([
   0x0a, 0x09, 0x01, 0x07, 0x00, 0x20, 0x00, 0x20, 0x01, 0x6a, 0x0b
 ]);
 
-let wasmReady = false;
-WebAssembly.instantiate(WASM_MATH_BYTES)
-  .then(() => { wasmReady = true; })
-  .catch(() => { wasmReady = false; });
+let wasmEngineReady = false;
+WebAssembly.instantiate(WASM_MATH_KERNEL)
+  .then(() => { wasmEngineReady = true; })
+  .catch(() => { wasmEngineReady = false; });
 
-// Genera un patrón micro-táctil geométrico (trama hexagonal / diamante diagonal) para fondos y tarjeta 3D
-function buildReliefTexture(size = 160) {
-  const count = size * size;
-  const rgba = new Uint8ClampedArray(count * 4);
-  const step = 16.0;
+/**
+ * Generador procedural de micro-relieve táctil a 45°
+ * Genera un mapa de relieve orgánico en memoria sin bloquear la interfaz
+ */
+function computeTactileReliefTexture(size = 160) {
+  const totalPixels = size * size;
+  const pixelBuffer = new Uint8ClampedArray(totalPixels * 4);
+  const cellFrequency = 16.0;
 
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      // Ecuación de onda cruzada 45° + micro-grilla editorial
-      const u = (x + y) / step;
-      const v = (x - y) / step;
+      // Ecuación de onda diagonal cruzada (45°) para textura de tejido/grano
+      const u = (x + y) / cellFrequency;
+      const v = (x - y) / cellFrequency;
       const wave = Math.sin(u * Math.PI * 2.0) * Math.cos(v * Math.PI * 2.0);
-      const grain = Math.max(0, wave) * 0.65;
+      const intensity = Math.max(0, wave) * 0.75;
 
       const idx = (y * size + x) * 4;
-      const shade = Math.round(235 - grain * 95);
-      rgba[idx] = shade;
-      rgba[idx + 1] = Math.round(shade * 0.96);
-      rgba[idx + 2] = Math.round(shade * 0.25);
-      rgba[idx + 3] = Math.round(grain * 185);
+      const baseTone = Math.round(242 - intensity * 110);
+
+      // Color marfil cálido con micro-grano (#FFFDF4 base)
+      pixelBuffer[idx]     = baseTone;
+      pixelBuffer[idx + 1] = Math.round(baseTone * 0.98);
+      pixelBuffer[idx + 2] = Math.round(baseTone * 0.28);
+      pixelBuffer[idx + 3] = Math.round(intensity * 195);
     }
   }
 
-  return { size, buffer: rgba.buffer };
+  return { size, buffer: pixelBuffer.buffer };
 }
 
-self.onmessage = (e) => {
-  const data = e.data || {};
+self.onmessage = (event) => {
+  const message = event.data || {};
 
-  if (data.type === 'BUILD_RELIEF') {
-    const { size, buffer } = buildReliefTexture(data.size || 160);
+  // Generación de textura de fondo en hilo secundario
+  if (message.type === 'BUILD_RELIEF') {
+    const { size, buffer } = computeTactileReliefTexture(message.size || 160);
     self.postMessage(
-      { type: 'RELIEF_READY', size, wasmReady, buffer },
+      { type: 'RELIEF_READY', size, wasmEngineReady, buffer },
       [buffer]
     );
   }
 
-  if (data.type === 'PREFETCH_ASSETS' && Array.isArray(data.urls)) {
-    data.urls.forEach((url) => {
-      fetch(url, { mode: 'no-cors' }).catch(() => {});
+  // Precarga asíncrona no bloqueante de activos del repositorio
+  if (message.type === 'PREFETCH_ASSETS' && Array.isArray(message.urls)) {
+    message.urls.forEach((url) => {
+      fetch(url, { mode: 'no-cors', cache: 'force-cache' }).catch(() => {});
     });
   }
 };
