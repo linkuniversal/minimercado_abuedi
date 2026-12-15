@@ -3,7 +3,7 @@
 const RAW_GITHUB_BASE = 'https://raw.githubusercontent.com/linkuniversal/minimercado_abuedi/main/';
 
 /* ==========================================================================
-   1. MICRO-AUDIO SINTÉTICO (0 KB, SIN ARCHIVOS EXTERNOS) + RESPUESTA HÁPTICA
+   1. MICRO-AUDIO SINTÉTICO (0 KB) + RESPUESTA HÁPTICA
    ========================================================================== */
 let audioContextInstance = null;
 
@@ -30,10 +30,9 @@ function playSynthesizedAudio(soundType = 'click') {
     const gainNode = audioContextInstance.createGain();
 
     if (soundType === 'win') {
-      // Fanfarria breve y brillante para acciones clave de WhatsApp
       oscillator.type = 'triangle';
-      oscillator.frequency.setValueAtTime(523.25, now); // C5
-      oscillator.frequency.exponentialRampToValueAtTime(783.99, now + 0.08); // G5
+      oscillator.frequency.setValueAtTime(523.25, now);
+      oscillator.frequency.exponentialRampToValueAtTime(783.99, now + 0.08);
       gainNode.gain.setValueAtTime(0.045, now);
       gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
       oscillator.connect(gainNode);
@@ -41,7 +40,6 @@ function playSynthesizedAudio(soundType = 'click') {
       oscillator.start(now);
       oscillator.stop(now + 0.16);
     } else {
-      // Sonido de clic mecánico/táctil sobrio
       oscillator.type = 'sine';
       oscillator.frequency.setValueAtTime(540, now);
       oscillator.frequency.exponentialRampToValueAtTime(320, now + 0.05);
@@ -64,7 +62,7 @@ document.addEventListener('click', (event) => {
 });
 
 /* ==========================================================================
-   2. SMART VIDEO ENGINE CON PROTOCOLO ANTI-FREEZE (gondolas.mp4#t=0.1)
+   2. SMART VIDEO ENGINE ANTI-CONGELAMIENTO (gondolas.mp4#t=0.1)
    ========================================================================== */
 function setupSmartVideoEngine() {
   const video = document.getElementById('abuGondolasVideo');
@@ -74,7 +72,6 @@ function setupSmartVideoEngine() {
 
   if (!video) return;
 
-  // Blindaje para WebViews de Instagram y Safari en iOS
   video.defaultMuted = true;
   video.muted = true;
   video.setAttribute('muted', '');
@@ -151,7 +148,7 @@ function setupSmartFloatingCTA() {
 }
 
 /* ==========================================================================
-   4. DIRECTORIO INTERACTIVO DE LAS 2 SUCURSALES & HORARIOS PUERTO IGUAZÚ
+   4. DIRECTORIO INTERACTIVO DE SUCURSALES & HORARIOS PUERTO IGUAZÚ (UTC-3)
    ========================================================================== */
 const ABU_BRANCHES = {
   minimercado: {
@@ -179,7 +176,6 @@ const ABU_BRANCHES = {
 let currentBranchKey = 'minimercado';
 
 function refreshIguazuLiveHours() {
-  // Cálculo exacto de hora en Puerto Iguazú (UTC-3)
   const iguazuDate = new Date(Date.now() - 3 * 3600000);
   const currentHour = iguazuDate.getUTCHours();
 
@@ -240,7 +236,6 @@ function setupBranchTabs() {
   if (tabMini) tabMini.addEventListener('click', () => setBranch('minimercado'));
   if (tabMaxi) tabMaxi.addEventListener('click', () => setBranch('maxikiosco'));
 
-  // Si son más de las 23 hs o madrugada antes de las 4 AM, activa el Maxikiosco
   const hour = new Date(Date.now() - 3 * 3600000).getUTCHours();
   setBranch(hour >= 23 || hour < 4 ? 'maxikiosco' : 'minimercado');
   setInterval(refreshIguazuLiveHours, 60000);
@@ -277,17 +272,21 @@ function updateProLightboxUI() {
 
   if (!photo || !imgEl) return;
 
-  imgEl.dataset.fallbackUsed = '';
-  imgEl.onerror = () => {
-    if (!imgEl.dataset.fallbackUsed) {
-      imgEl.dataset.fallbackUsed = '1';
-      imgEl.src = RAW_GITHUB_BASE + photo.file;
-    }
-  };
+  imgEl.classList.add('sliding-out');
 
-  imgEl.src = './' + photo.file;
-  if (counterEl) counterEl.textContent = `${activeLightboxIndex + 1} / ${ABU_PHOTOS.length}`;
-  if (captionEl) captionEl.textContent = photo.label;
+  setTimeout(() => {
+    imgEl.dataset.fallbackUsed = '';
+    imgEl.onerror = () => {
+      if (!imgEl.dataset.fallbackUsed) {
+        imgEl.dataset.fallbackUsed = '1';
+        imgEl.src = RAW_GITHUB_BASE + photo.file;
+      }
+    };
+    imgEl.src = './' + photo.file;
+    if (counterEl) counterEl.textContent = `${activeLightboxIndex + 1} / ${ABU_PHOTOS.length}`;
+    if (captionEl) captionEl.textContent = photo.label;
+    imgEl.classList.remove('sliding-out');
+  }, 120);
 }
 
 window.openProLightbox = (index) => {
@@ -331,7 +330,7 @@ window.closeModalBox = (modalId) => {
 };
 
 /* ==========================================================================
-   7. GESTOS TÁCTILES Y EVENTOS DE TECLADO
+   7. GESTOS TÁCTILES Y TECLADO
    ========================================================================== */
 function setupGesturesAndKeyboard() {
   const touchStage = document.getElementById('proLbTouchStage');
@@ -365,9 +364,6 @@ function setupGesturesAndKeyboard() {
   });
 }
 
-/* ==========================================================================
-   INICIALIZACIÓN ÓPTIMA
-   ========================================================================== */
 window.addEventListener('DOMContentLoaded', () => {
   setupSmartVideoEngine();
   setupSmartFloatingCTA();
