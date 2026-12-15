@@ -1,6 +1,6 @@
 /* ==========================================================================
    SISTEMA DE DISEÑO DE PRECISIÓN AWWWARDS: ABU EDI (#FDE202 + #000000)
-   RESPONSIVE BLINDADO (PC, TABLET, MOBILE Y WEBVIEW ULTRA-ANGOSTO DE IG/WPP)
+   100% RESPONSIVE EN PC, TABLET, MOBILE Y WEBVIEWS ULTRA-ANGOSTOS DE IG/WPP
    ========================================================================== */
 :root {
   --abu-yellow: #FDE202;
@@ -87,7 +87,6 @@ body {
   display: block;
 }
 
-/* Patrón a 45° con íconos de carrito, destellos y geometrías en deriva GPU sin repaints */
 .abu-diagonal-pattern {
   position: fixed;
   inset: -60px;
@@ -177,7 +176,7 @@ body {
   padding: 12px clamp(12px, 3.8vw, 18px) 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   z-index: 10;
   position: relative;
   margin: 0 auto;
@@ -236,12 +235,6 @@ body {
   letter-spacing: 0.04em;
 }
 
-.utility-right-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .live-status-pill {
   background: var(--abu-yellow);
   color: var(--abu-black);
@@ -275,21 +268,21 @@ body {
 }
 
 /* ==========================================================================
-   HERO: LOGO SUELTO, GRANDIOSO, PROTAGÓNICO Y SIN RECUADRO DETRÁS
+   HERO: LOGO SUELTO PROTAGÓNICO Y AIRE VISUAL LIMPIO
    ========================================================================== */
 .hero-monument-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
-  padding: 8px 4px 0;
+  gap: 12px;
+  padding: 10px 4px 0;
   width: 100%;
 }
 
 .logo-loose-canvas-wrap {
   width: 100%;
-  max-width: clamp(270px, 82vw, 360px);
+  max-width: clamp(280px, 84vw, 365px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -298,6 +291,7 @@ body {
   transition: transform 0.3s var(--spring-bounce);
   animation: logoGentleBob 6.5s ease-in-out infinite alternate;
   will-change: transform;
+  margin-bottom: 2px;
 }
 
 @keyframes logoGentleBob {
@@ -314,7 +308,7 @@ body {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.16));
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.16));
 }
 
 .abu-svg-reflection {
@@ -329,33 +323,24 @@ body {
   pointer-events: none;
 }
 
-.brand-title-bold {
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 6.8vw, 2.15rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
-  color: var(--abu-black);
-}
-
 .brand-motto-tag {
   background: var(--abu-yellow);
   color: var(--abu-black);
   border: 2px solid var(--border-ink);
   border-radius: 999px;
-  padding: 5px 16px;
+  padding: 7px 18px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.04em;
-  box-shadow: 2px 2px 0px var(--border-ink);
+  box-shadow: 2.5px 2.5px 0px var(--border-ink);
   max-width: 100%;
   overflow-wrap: anywhere;
 }
 
 .brand-bio-text {
   font-size: 0.88rem;
-  line-height: 1.45;
+  line-height: 1.48;
   color: var(--abu-muted);
   font-weight: 600;
   max-width: 95%;
@@ -373,7 +358,7 @@ body {
   justify-content: center;
   gap: 7px;
   flex-wrap: wrap;
-  margin-top: 4px;
+  margin-top: 2px;
   width: 100%;
 }
 
@@ -409,7 +394,7 @@ body {
 }
 
 /* ==========================================================================
-   HERO CTA PRINCIPAL: WHATSAPP OFERTONES
+   HERO CTA PRINCIPAL: WHATSAPP OFERTONES CON SHEEN SUAVE
    ========================================================================== */
 .btn-card-hero-oferton {
   display: flex;
@@ -524,7 +509,7 @@ body {
 }
 
 /* ==========================================================================
-   VIDEO REEL CINEMA CON BLINDAJE SMART VIEWPORT
+   VIDEO REEL CINEMA CON SMART VIEWPORT
    ========================================================================== */
 .video-cinema-stage {
   width: 100%;
@@ -628,7 +613,7 @@ body {
 }
 
 /* ==========================================================================
-   GRILLA BENTO MORFOLÓGICA DE DESTACADAS
+   GRILLA BENTO CON MATICES DE COLOR & BARRIDOS LUMINOSOS
    ========================================================================== */
 .bento-architect-grid {
   display: grid;
@@ -638,7 +623,7 @@ body {
 }
 
 .bento-cell-item {
-  padding: 17px 15px;
+  padding: 18px 15px;
   border-radius: 22px;
   border: 2px solid var(--border-ink);
   box-shadow: var(--shadow-block);
@@ -646,7 +631,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  min-height: 144px;
+  min-height: 148px;
   min-width: 0;
   text-decoration: none;
   color: var(--abu-carbon);
@@ -666,38 +651,74 @@ body {
 .arch-bl { border-radius: 18px 18px 18px 32px; }
 .arch-br { border-radius: 18px 18px 32px 18px; }
 
+/* 1. Celda Sin TACC: Amarillo brillante con destello solar */
 .cell-yellow-accent {
-  background: var(--abu-yellow);
+  background: linear-gradient(135deg, #FFF359 0%, #FDE202 100%);
   color: var(--abu-black);
+  border-color: #000000;
+}
+.cell-yellow-accent::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  pointer-events: none;
+  animation: lightSweepDiagonal 9s ease-in-out infinite;
 }
 
+/* 2. Celda Chusmea: Carbón obsidiana profundo con acento neón */
 .cell-black-obsidian {
-  background: var(--abu-black);
+  background: linear-gradient(145deg, #1C1B14 0%, #080808 100%);
   color: #FFFFFF;
+  border-color: var(--abu-yellow);
 }
-
 .cell-black-obsidian .cell-kicker { color: var(--abu-yellow); }
 .cell-black-obsidian .cell-main-title { color: #FFFFFF; }
 .cell-black-obsidian .cell-sub-copy { color: #E8E2BF; }
 .cell-black-obsidian .cell-arrow-diag { color: var(--abu-yellow); }
 
-.cell-porcelain-white {
-  background: #FFFFFF;
-}
-
-.cell-ivory-sand {
-  background: var(--surface-elevated);
-}
-
+/* 3. Celda Noches de Comida: Full span, textura viva con borde negro sólido */
 .cell-food-stage {
   grid-column: span 2;
   min-height: auto;
   flex-direction: row;
   align-items: center;
-  background: linear-gradient(135deg, #FDE202 0%, #FFEA4A 100%);
+  background: linear-gradient(135deg, #FDE202 0%, #FFCC00 100%);
   color: var(--abu-black);
-  padding: 18px 20px;
+  padding: 19px 20px;
   border-left: 6px solid var(--abu-black);
+}
+.cell-food-stage::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 70%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  pointer-events: none;
+  animation: lightSweepDiagonal 8.2s ease-in-out infinite;
+}
+
+/* 4. Celda Sorteos: Porcelana con acento dorado cálido */
+.cell-porcelain-white {
+  background: linear-gradient(140deg, #FFFFFF 0%, #FFFDF5 100%);
+  border-color: var(--border-ink);
+  border-top: 3.5px solid #D97706;
+}
+.cell-porcelain-white .cell-kicker { color: #B45309; }
+
+/* 5. Celda Instagram: Tono vainilla cálido con flecha acentuada */
+.cell-ivory-sand {
+  background: linear-gradient(140deg, #FFFDEB 0%, #FFF8CF 100%);
+  border-color: var(--border-ink);
+  border-bottom: 3.5px solid var(--border-ink);
+}
+
+@keyframes lightSweepDiagonal {
+  0% { transform: translateX(-170%) skewX(-24deg); opacity: 0; }
+  12% { opacity: 0.65; }
+  32% { transform: translateX(240%) skewX(-24deg); opacity: 0; }
+  100% { transform: translateX(240%) skewX(-24deg); opacity: 0; }
 }
 
 .full-content-meta {
@@ -757,7 +778,7 @@ body {
 }
 
 /* ==========================================================================
-   GALERÍA PRO: MORPH ZOOM INTERACTIVO Y SUAVE
+   GALERÍA PRO & SUCURSALES (CONTENEDORES UNIFICADOS)
    ========================================================================== */
 .gallery-pro-wrapper,
 .vip-pass-3d-enclosure,
@@ -809,7 +830,25 @@ body {
   box-shadow: 1.5px 1.5px 0px var(--border-ink);
 }
 
-/* 3 columnas en desktop / tablet, 2 columnas en mobile angosto sin desbordar */
+/* BOTÓN GIRAR INTERACTIVO DE LA TARJETA 3D */
+.btn-flip-action {
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.2s var(--spring-bounce), background-color 0.2s ease;
+  user-select: none;
+}
+
+.btn-flip-action:hover {
+  transform: translateY(-2px) scale(1.06);
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0px var(--border-ink);
+}
+
+.btn-flip-action:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+/* FOTOS CON PRESENCIA EDITORIAL Y SIN ÍCONOS DE POWERPOINT */
 .gallery-cards-track {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -872,33 +911,6 @@ body {
   padding: 2px 6px;
   text-transform: uppercase;
   z-index: 2;
-}
-
-.frame-hover-lens {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  z-index: 3;
-}
-
-.frame-hover-lens span {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 800;
-  color: #FFFFFF;
-  background: rgba(0, 0, 0, 0.85);
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--abu-yellow);
-}
-
-.gallery-pro-card:hover .frame-hover-lens {
-  opacity: 1;
 }
 
 .pro-card-label {
@@ -1200,7 +1212,7 @@ body {
 }
 
 /* ==========================================================================
-   MODALES EDITORIALES REALES
+   MODALES REALES
    ========================================================================== */
 .modal-dialog-layer {
   position: fixed;
@@ -1340,22 +1352,22 @@ body {
 }
 
 /* ==========================================================================
-   CINEMATIC LIGHTBOX FULLSCREEN (SWIPE + TECLADO + MORPH ZOOM)
+   CINEMATIC LIGHTBOX ULTRA PRO (MINIMALISTA, FLOTANTE, ESTILO EDITORIAL)
    ========================================================================== */
 .lightbox-stage-layer {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(6, 6, 8, 0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   z-index: 999999;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: clamp(12px, 3.5vw, 24px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s ease;
   user-select: none;
 }
 
@@ -1365,98 +1377,142 @@ body {
 }
 
 .lightbox-dialog-shell {
-  background: #FFFFFF;
-  border: 2px solid var(--border-ink);
-  border-radius: 24px;
-  max-width: 500px;
+  background: transparent;
   width: 100%;
-  overflow: hidden;
+  max-width: 580px;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-block);
-  transform: scale(0.95);
-  transition: transform 0.25s var(--spring-bounce);
+  align-items: center;
+  position: relative;
+  transform: scale(0.96) translateY(8px);
+  transition: transform 0.32s var(--spring-bounce);
 }
 
 .lightbox-stage-layer.active .lightbox-dialog-shell {
-  transform: scale(1);
+  transform: scale(1) translateY(0);
 }
 
 .lightbox-bar-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 18px;
-  background: #FFFFFF;
-  border-bottom: 1.5px solid var(--border-subtle);
-}
-
-.lightbox-bar-top .btn-dismiss-dialog {
-  position: static;
-  width: 30px; height: 30px; font-size: 13px;
+  width: 100%;
+  padding: 0 4px 10px;
 }
 
 .lightbox-counter-label {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
-  color: var(--abu-black);
+  color: var(--abu-yellow);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  letter-spacing: 0.06em;
+}
+
+.btn-lb-dismiss {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-lb-dismiss:hover {
+  background: var(--abu-yellow);
+  color: #000000;
+  transform: scale(1.08);
+}
+
+.btn-lb-dismiss svg {
+  width: 16px;
+  height: 16px;
 }
 
 .lightbox-canvas-screen {
   width: 100%;
-  height: 58dvh;
-  max-height: 460px;
-  background: #0B0B0B;
+  height: clamp(340px, 62dvh, 520px);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 10px;
+  overflow: hidden;
 }
 
 .lightbox-canvas-screen img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  border-radius: 12px;
-  transition: transform 0.3s ease;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+  transition: opacity 0.22s ease, transform 0.22s var(--spring);
 }
 
-.lb-nav-arrow {
+.lightbox-canvas-screen img.sliding-out {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.lb-edge-arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 42px; height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: var(--abu-yellow);
-  color: var(--abu-black);
-  border: 2px solid var(--border-ink);
-  font-size: 22px;
-  font-weight: 900;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 2px 2px 0px var(--border-ink);
   z-index: 10;
-  transition: transform 0.2s var(--spring-bounce);
+  transition: all 0.22s var(--spring-bounce);
 }
 
-.lb-nav-arrow:hover {
-  transform: translateY(-50%) scale(1.1);
+.lb-edge-arrow:hover {
+  background: var(--abu-yellow);
+  color: #000000;
+  border-color: var(--abu-yellow);
+  transform: translateY(-50%) scale(1.12);
 }
 
-.lb-nav-arrow.prev { left: 10px; }
-.lb-nav-arrow.next { right: 10px; }
+.lb-edge-arrow:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+.lb-edge-arrow.prev { left: 8px; }
+.lb-edge-arrow.next { right: 8px; }
+
+.lb-edge-arrow svg {
+  width: 20px;
+  height: 20px;
+}
 
 .lightbox-caption-text {
-  padding: 12px 16px;
+  margin-top: 12px;
+  font-family: var(--font-sans);
   font-size: 0.86rem;
-  font-weight: 800;
+  font-weight: 700;
+  color: #FFFFFF;
   text-align: center;
-  background: var(--surface-elevated);
-  border-top: 1px solid var(--border-subtle);
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 /* ==========================================================================
@@ -1484,3 +1540,477 @@ body {
     grid-template-columns: 1fr;
   }
 }
+```
+
+---
+
+### Archivo 3: `scene3d.js`
+
+```javascript
+// scene3d.js — Motor Físico WASM SpringBank, Ondas 3D en Perspectiva y Tarjeta 3D Interactiva PBR
+
+/* ==========================================================================
+   1. NÚCLEO WEBASSEMBLY NATIVO: RESORTES AMORTIGUADOS DE PRECISIÓN (F32)
+   ========================================================================== */
+const WASM_SPRING_CORE = new Uint8Array([
+  0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00,
+  0x01, 0x09, 0x01, 0x60, 0x05, 0x7f, 0x7d, 0x7d, 0x7d, 0x7d, 0x00,
+  0x03, 0x02, 0x01, 0x00,
+  0x05, 0x03, 0x01, 0x00, 0x01,
+  0x07, 0x0e, 0x02, 0x03, 0x6d, 0x65, 0x6d, 0x02, 0x00, 0x04, 0x73, 0x74, 0x65, 0x70, 0x00, 0x00,
+  0x0a, 0x40, 0x01, 0x3e, 0x01, 0x02, 0x7d,
+  0x20, 0x00, 0x2a, 0x02, 0x00, 0x21, 0x05,
+  0x20, 0x00, 0x2a, 0x02, 0x04, 0x21, 0x06,
+  0x20, 0x01, 0x20, 0x05, 0x93, 0x20, 0x02, 0x94, 0x20, 0x06, 0x20, 0x03, 0x94, 0x93,
+  0x20, 0x04, 0x94, 0x20, 0x06, 0x92, 0x22, 0x06,
+  0x20, 0x04, 0x94, 0x20, 0x05, 0x92, 0x21, 0x05,
+  0x20, 0x00, 0x20, 0x05, 0x38, 0x02, 0x00,
+  0x20, 0x00, 0x20, 0x06, 0x38, 0x02, 0x04,
+  0x0b
+]);
+
+export class SpringBank {
+  constructor(count) {
+    this.count = count;
+    this.targets = new Float32Array(count);
+    this.stiffness = new Float32Array(count);
+    this.damping = new Float32Array(count);
+    this.fallback = new Float32Array(count * 2);
+    this.wasm = null;
+    this.f32 = null;
+
+    if (typeof WebAssembly === 'object' && WebAssembly.instantiate) {
+      WebAssembly.instantiate(WASM_SPRING_CORE)
+        .then(({ instance }) => {
+          this.wasm = instance.exports;
+          this.f32 = new Float32Array(this.wasm.mem.buffer);
+          this.f32.set(this.fallback.subarray(0, count * 2), 0);
+        })
+        .catch(() => {});
+    }
+  }
+
+  setImmediate(idx, value) {
+    this.targets[idx] = value;
+    this.fallback[idx * 2] = value;
+    this.fallback[idx * 2 + 1] = 0;
+    if (this.f32) {
+      this.f32[idx * 2] = value;
+      this.f32[idx * 2 + 1] = 0;
+    }
+  }
+
+  configure(idx, target, k = 175, c = 22) {
+    this.targets[idx] = target;
+    this.stiffness[idx] = k;
+    this.damping[idx] = c;
+  }
+
+  stepAll(dt) {
+    const subSteps = dt > 0.018 ? 2 : 1;
+    const stepDuration = dt / subSteps;
+
+    for (let s = 0; s < subSteps; s++) {
+      if (this.wasm && this.f32) {
+        for (let i = 0; i < this.count; i++) {
+          this.wasm.step(i * 8, this.targets[i], this.stiffness[i], this.damping[i], stepDuration);
+        }
+      } else {
+        for (let i = 0; i < this.count; i++) {
+          const ptr = i * 2;
+          const pos = this.fallback[ptr];
+          const vel = this.fallback[ptr + 1];
+          const acc = (this.targets[i] - pos) * this.stiffness[i] - vel * this.damping[i];
+          const nextVel = vel + acc * stepDuration;
+          this.fallback[ptr + 1] = nextVel;
+          this.fallback[ptr] = pos + nextVel * stepDuration;
+        }
+      }
+    }
+  }
+
+  get(idx) {
+    return this.f32 ? this.f32[idx * 2] : this.fallback[idx * 2];
+  }
+}
+
+export const springEngine = new SpringBank(12);
+// 0: pointerX, 1: pointerY, 2: scrollY, 3: logoRotY, 4: logoRotX, 5: logoScale
+// 6: vipRotY, 7: vipRotX, 8: vipFlip, 9: vipSheen
+springEngine.setImmediate(5, 1.0);
+
+/* ==========================================================================
+   2. WEB WORKER: TEXTURA PROCEDURAL Y PRECARGA
+   ========================================================================== */
+function initBackgroundWorker() {
+  try {
+    const worker = new Worker('./engine.worker.js', { type: 'module' });
+    worker.postMessage({ type: 'BUILD_RELIEF', size: 160 });
+
+    const scheduleIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 320));
+    scheduleIdle(() => {
+      worker.postMessage({
+        type: 'PREFETCH_ASSETS',
+        urls: [
+          './fachadalocalfuera.webp',
+          './gondola.webp',
+          './gondolaii.webp',
+          './gondolas.mp4'
+        ]
+      });
+    });
+
+    worker.onmessage = (event) => {
+      if (event.data?.type === 'RELIEF_READY') {
+        const { size, buffer } = event.data;
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = size;
+        offCanvas.height = size;
+        const offCtx = offCanvas.getContext('2d');
+        const imgData = new ImageData(new Uint8ClampedArray(buffer), size, size);
+        offCtx.putImageData(imgData, 0, 0);
+
+        const reliefLayer = document.getElementById('workerReliefLayer');
+        if (reliefLayer) {
+          reliefLayer.style.backgroundImage = `url(${offCanvas.toDataURL()})`;
+        }
+      }
+    };
+  } catch (_) {}
+}
+
+/* ==========================================================================
+   3. MOTOR 3D CANVAS EN PERSPECTIVA (ONDAS Y PARTÍCULAS AMBIENTALES)
+   ========================================================================== */
+function startStage3DEngine() {
+  const canvas = document.getElementById('stage3dCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let clockTime = 0;
+
+  const spatialNodes = Array.from({ length: 36 }, (_, i) => ({
+    x: ((i * 47 % 200) - 100) / 14,
+    y: ((i * 73 % 200) - 100) / 18,
+    z: 5.5 + (i % 14) * 3.4,
+    radius: 1.6 + (i % 3) * 1.2,
+    phase: i * 0.68
+  }));
+
+  function resizeCanvas() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  let lastFrameTime = performance.now();
+
+  function renderLoop(currentTime) {
+    requestAnimationFrame(renderLoop);
+    const dt = Math.min(0.033, Math.max(0.001, (currentTime - lastFrameTime) / 1000));
+    lastFrameTime = currentTime;
+    clockTime += dt;
+
+    springEngine.stepAll(dt);
+
+    // Animación física del logo SVG suelto (sin recuadros)
+    const logoBox = document.getElementById('logoInteractiveBox');
+    if (logoBox) {
+      const rotY = springEngine.get(3);
+      const rotX = springEngine.get(4);
+      const scale = springEngine.get(5);
+      const naturalSway = Math.sin(clockTime * 1.5) * 2.5;
+      logoBox.style.transform = `rotateY(${(rotY + naturalSway).toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+
+    const ptrX = springEngine.get(0);
+    const ptrY = springEngine.get(1);
+    const scrollY = springEngine.get(2);
+    const horizon = height * 0.40 + ptrY * 14 - scrollY * 20;
+    const focalLength = Math.max(width, height) * 0.86;
+    const centerX = width * 0.5 + ptrX * 24;
+
+    // Rieles de perspectiva hacia el horizonte
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.08)';
+    ctx.lineWidth = 1;
+    for (let lane = -6; lane <= 6; lane += 2) {
+      const xFar = centerX + lane * (focalLength / 52) * 0.85;
+      const yFar = horizon + 2.0 * (focalLength / 52) * 0.48;
+      const xNear = centerX + lane * (focalLength / 3.4) * 0.85;
+      const yNear = horizon + 2.0 * (focalLength / 3.4) * 0.48;
+      ctx.beginPath();
+      ctx.moveTo(xFar, yFar);
+      ctx.lineTo(xNear, yNear);
+      ctx.stroke();
+    }
+
+    // Ondas paramétricas matemáticas (#FDE202 y Negro)
+    const rowCount = 14;
+    for (let r = rowCount; r >= 1; r--) {
+      const z = 4.2 + r * 3.6 - ((clockTime * 1.5) % 3.6);
+      if (z <= 1.2) continue;
+
+      const scale = focalLength / z;
+      const alpha = Math.max(0, Math.min(0.38, (1 - z / 60) * 0.42));
+      ctx.strokeStyle = r % 2 === 0
+        ? `rgba(253, 226, 2, ${(alpha * 1.4).toFixed(3)})`
+        : `rgba(0, 0, 0, ${(alpha * 0.55).toFixed(3)})`;
+      ctx.lineWidth = Math.max(0.9, 1.6 * (8 / z));
+
+      ctx.beginPath();
+      for (let gx = -9; gx <= 9; gx += 0.75) {
+        const wave = Math.sin(gx * 0.52 + clockTime * 1.2 + r * 0.4) * 0.45
+                   + Math.cos(gx * 0.30 - clockTime * 0.75) * 0.22;
+        const sx = centerX + gx * scale * 0.85;
+        const sy = horizon + (2.2 - wave) * scale * 0.46;
+        if (gx === -9) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+    }
+
+    // Partículas 3D proyectadas
+    for (let i = 0; i < spatialNodes.length; i++) {
+      const node = spatialNodes[i];
+      const nz = ((node.z - clockTime * 1.5) % 45 + 45) % 45 + 4;
+      const sc = focalLength / nz;
+      const sx = centerX + (node.x + Math.sin(clockTime * 0.7 + node.phase) * 0.6) * sc * 0.55;
+      const sy = height * 0.5 + (node.y + Math.cos(clockTime * 0.8 + node.phase) * 0.45) * sc * 0.45;
+      const rad = Math.max(1.2, node.radius * (10 / nz));
+      const pAlpha = Math.max(0.08, Math.min(0.65, 1 - nz / 50));
+
+      ctx.fillStyle = i % 2 === 0
+        ? `rgba(253, 226, 2, ${(pAlpha * 1.1).toFixed(3)})`
+        : `rgba(0, 0, 0, ${(pAlpha * 0.35).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  requestAnimationFrame(renderLoop);
+}
+
+/* ==========================================================================
+   4. TARJETA PASE VECINO 3D INTERACTIVA PBR (#vipCardCanvas)
+   ========================================================================== */
+let isCardFlippedState = false;
+
+export function toggleVipCardFlip() {
+  isCardFlippedState = !isCardFlippedState;
+  springEngine.configure(8, isCardFlippedState ? 1.0 : 0.0, 160, 18);
+  springEngine.configure(9, 1.0, 140, 18);
+  setTimeout(() => springEngine.configure(9, 0.0, 90, 16), 260);
+
+  const btnLabel = document.getElementById('vipFlipBtnLabel');
+  if (btnLabel) btnLabel.textContent = isCardFlippedState ? 'FRENTE ↺' : 'GIRAR ↻';
+}
+
+function startVipCard3DEngine() {
+  const canvas = document.getElementById('vipCardCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+
+  function resizeVipCanvas() {
+    const parentRect = canvas.parentElement.getBoundingClientRect();
+    width = parentRect.width || 420;
+    height = parentRect.height || 215;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeVipCanvas();
+  window.addEventListener('resize', resizeVipCanvas);
+
+  canvas.addEventListener('click', () => {
+    toggleVipCardFlip();
+  });
+
+  const flipBtn = document.getElementById('vipFlipBtn');
+  if (flipBtn) {
+    flipBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleVipCardFlip();
+    });
+  }
+
+  function renderVipFrame(now) {
+    requestAnimationFrame(renderVipFrame);
+    const time = now * 0.001;
+
+    const rotY = springEngine.get(6) + Math.sin(time * 1.1) * 0.05;
+    const rotX = springEngine.get(7) + Math.cos(time * 0.9) * 0.04;
+    const flipProgress = springEngine.get(8);
+
+    ctx.clearRect(0, 0, width, height);
+
+    // Fondo interno de caja de lujo
+    const bgGrad = ctx.createRadialGradient(width * 0.5, height * 0.45, 10, width * 0.5, height * 0.5, width * 0.7);
+    bgGrad.addColorStop(0, '#1E1B02');
+    bgGrad.addColorStop(1, '#060602');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, width, height);
+
+    const scaleX = Math.cos(flipProgress * Math.PI);
+    const absScaleX = Math.max(0.06, Math.abs(scaleX));
+    const cardW = Math.min(width * 0.86, 330);
+    const cardH = Math.min(height * 0.78, 165);
+
+    ctx.save();
+    ctx.translate(width * 0.5 + rotY * 16, height * 0.5 + rotX * 12);
+    ctx.rotate(rotY * 0.07);
+    ctx.scale(absScaleX, 1);
+
+    // Sombra del cuerpo 3D
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+    ctx.beginPath();
+    ctx.roundRect(-cardW / 2 + 6, -cardH / 2 + 10, cardW, cardH, 18);
+    ctx.fill();
+
+    const isBackFacing = scaleX < 0;
+
+    // Cuerpo de la tarjeta
+    if (!isBackFacing) {
+      const frontGrad = ctx.createLinearGradient(-cardW / 2, -cardH / 2, cardW / 2, cardH / 2);
+      frontGrad.addColorStop(0, '#FFF258');
+      frontGrad.addColorStop(0.5, '#FDE202');
+      frontGrad.addColorStop(1, '#DFBF00');
+      ctx.fillStyle = frontGrad;
+    } else {
+      ctx.fillStyle = '#0F0F0F';
+    }
+    ctx.beginPath();
+    ctx.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 18);
+    ctx.fill();
+
+    ctx.strokeStyle = isBackFacing ? '#FDE202' : '#000000';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Arcos concéntricos grabados
+    ctx.save();
+    ctx.clip();
+    ctx.strokeStyle = isBackFacing ? 'rgba(253, 226, 2, 0.16)' : 'rgba(0, 0, 0, 0.08)';
+    ctx.lineWidth = 1.4;
+    for (let r = 26; r < 260; r += 20) {
+      ctx.beginPath();
+      ctx.arc(cardW * 0.32, 0, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Reflejo especular
+    const sweepOffset = -cardW * 0.6 + ((rotY * 200 + Math.sin(time * 0.8) * 100) % (cardW * 1.5));
+    const sheen = ctx.createLinearGradient(sweepOffset - 40, -cardH / 2, sweepOffset + 40, cardH / 2);
+    sheen.addColorStop(0, 'rgba(255,255,255,0)');
+    sheen.addColorStop(0.5, isBackFacing ? 'rgba(253,226,2,0.22)' : 'rgba(255,255,255,0.42)');
+    sheen.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(-cardW / 2, -cardH / 2, cardW, cardH);
+
+    // Tipografía grabada
+    if (!isBackFacing) {
+      ctx.fillStyle = '#000000';
+      ctx.font = '800 10.5px "JetBrains Mono", monospace';
+      ctx.fillText('ABU EDI MINIMERCADO', -cardW / 2 + 18, -cardH / 2 + 28);
+
+      ctx.font = '800 21px "Bricolage Grotesque", sans-serif';
+      ctx.fillText('SIEMPRE OFERTONES', -cardW / 2 + 18, 6);
+
+      ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Antártida Arg. · Felipe Varela 107', -cardW / 2 + 18, 30);
+
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.roundRect(-cardW / 2 + 18, cardH / 2 - 34, 136, 20, 999);
+      ctx.fill();
+
+      ctx.fillStyle = '#FDE202';
+      ctx.font = '800 9.5px "JetBrains Mono", monospace';
+      ctx.fillText('TOCÁ PARA GIRAR ↻', -cardW / 2 + 28, cardH / 2 - 20);
+    } else {
+      ctx.fillStyle = '#FDE202';
+      ctx.font = '800 10px "JetBrains Mono", monospace';
+      ctx.fillText('PUERTO IGUAZÚ · 2 SUCURSALES', -cardW / 2 + 18, -cardH / 2 + 28);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 14px "Bricolage Grotesque", sans-serif';
+      ctx.fillText('MINIMERCADO · Hasta 23:00h', -cardW / 2 + 18, -4);
+
+      ctx.fillStyle = '#FDE202';
+      ctx.fillText('MAXIKIOSCO · Hasta 04:00a.m.', -cardW / 2 + 18, 18);
+
+      ctx.fillStyle = '#C8C29D';
+      ctx.font = '600 10px "JetBrains Mono", monospace';
+      ctx.fillText('@somosabuedi · ★ 5.0 Google Reviews', -cardW / 2 + 18, cardH / 2 - 18);
+    }
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  requestAnimationFrame(renderVipFrame);
+}
+
+/* ==========================================================================
+   5. CAPTURA DE ENTRADAS
+   ========================================================================== */
+function setupInputListeners() {
+  window.addEventListener('pointermove', (event) => {
+    const nx = (event.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (event.clientY / window.innerHeight - 0.5) * 2;
+    springEngine.configure(0, nx, 120, 20);
+    springEngine.configure(1, ny, 120, 20);
+    springEngine.configure(3, nx * 14, 150, 20);
+    springEngine.configure(4, -ny * 10, 150, 20);
+    springEngine.configure(6, nx * 0.28, 140, 20);
+    springEngine.configure(7, ny * 0.20, 140, 20);
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    const sy = Math.min(2.5, (window.scrollY || 0) * 0.0025);
+    springEngine.configure(2, sy, 110, 20);
+  }, { passive: true });
+
+  const logoWrap = document.getElementById('logoInteractiveBox');
+  if (logoWrap) {
+    logoWrap.addEventListener('click', () => {
+      springEngine.setImmediate(5, 0.92);
+      springEngine.configure(5, 1.0, 240, 14);
+      springEngine.setImmediate(3, -16);
+      springEngine.configure(3, 0, 140, 16);
+    });
+  }
+
+  if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+    window.addEventListener('deviceorientation', (event) => {
+      if (event.gamma === null || event.beta === null) return;
+      const gx = Math.max(-1, Math.min(1, event.gamma / 32));
+      const gy = Math.max(-1, Math.min(1, (event.beta - 42) / 32));
+      springEngine.configure(0, gx, 110, 20);
+      springEngine.configure(1, gy, 110, 20);
+      springEngine.configure(6, gx * 0.26, 130, 20);
+    }, { passive: true });
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  initBackgroundWorker();
+  startStage3DEngine();
+  startVipCard3DEngine();
+  setupInputListeners();
+});
