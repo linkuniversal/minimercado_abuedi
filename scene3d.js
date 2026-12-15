@@ -85,16 +85,13 @@ export class SpringBank {
   }
 }
 
-/* ==========================================================================
-   2. INSTANCIACIÓN DE RESORTES (CANVAS FONDO, TARJETA 3D Y LOGO SUELTO)
-   ========================================================================== */
 export const springEngine = new SpringBank(12);
 // 0: pointerX, 1: pointerY, 2: scrollY, 3: logoRotY, 4: logoRotX, 5: logoScale
-// 6: vipRotY, 7: vipRotX, 8: vipFlip, 9: vipSheen, 10: horizonY, 11: unused
+// 6: vipRotY, 7: vipRotX, 8: vipFlip, 9: vipSheen
 springEngine.setImmediate(5, 1.0);
 
 /* ==========================================================================
-   3. WEB WORKER: TEXTURA PROCEDURAL Y PRECARGA DE ACTIVOS
+   2. WEB WORKER: TEXTURA PROCEDURAL Y PRECARGA
    ========================================================================== */
 function initBackgroundWorker() {
   try {
@@ -134,7 +131,7 @@ function initBackgroundWorker() {
 }
 
 /* ==========================================================================
-   4. MOTOR 3D CANVAS EN PERSPECTIVA (ONDAS Y PARTÍCULAS AMBIENTALES ABU EDI)
+   3. MOTOR 3D CANVAS EN PERSPECTIVA (ONDAS Y PARTÍCULAS AMBIENTALES)
    ========================================================================== */
 function startStage3DEngine() {
   const canvas = document.getElementById('stage3dCanvas');
@@ -146,7 +143,6 @@ function startStage3DEngine() {
   let dpr = 1;
   let clockTime = 0;
 
-  // Enjambre 3D de partículas doradas/carbón proyectadas matemáticamente
   const spatialNodes = Array.from({ length: 36 }, (_, i) => ({
     x: ((i * 47 % 200) - 100) / 14,
     y: ((i * 73 % 200) - 100) / 18,
@@ -195,7 +191,7 @@ function startStage3DEngine() {
     const focalLength = Math.max(width, height) * 0.86;
     const centerX = width * 0.5 + ptrX * 24;
 
-    // 1. Rieles de profundidad hacia el horizonte
+    // Rieles de perspectiva hacia el horizonte
     ctx.strokeStyle = 'rgba(0, 0, 0, 0.08)';
     ctx.lineWidth = 1;
     for (let lane = -6; lane <= 6; lane += 2) {
@@ -209,7 +205,7 @@ function startStage3DEngine() {
       ctx.stroke();
     }
 
-    // 2. Ondas paramétricas en perspectiva matemática (#FDE202 & Negro)
+    // Ondas paramétricas matemáticas (#FDE202 y Negro)
     const rowCount = 14;
     for (let r = rowCount; r >= 1; r--) {
       const z = 4.2 + r * 3.6 - ((clockTime * 1.5) % 3.6);
@@ -234,7 +230,7 @@ function startStage3DEngine() {
       ctx.stroke();
     }
 
-    // 3. Partículas 3D flotantes con proyección focal
+    // Partículas 3D proyectadas
     for (let i = 0; i < spatialNodes.length; i++) {
       const node = spatialNodes[i];
       const nz = ((node.z - clockTime * 1.5) % 45 + 45) % 45 + 4;
@@ -257,8 +253,20 @@ function startStage3DEngine() {
 }
 
 /* ==========================================================================
-   5. TARJETA PASE VECINO 3D INTERACTIVA PBR (#vipCardCanvas)
+   4. TARJETA PASE VECINO 3D INTERACTIVA PBR (#vipCardCanvas)
    ========================================================================== */
+let isCardFlippedState = false;
+
+export function toggleVipCardFlip() {
+  isCardFlippedState = !isCardFlippedState;
+  springEngine.configure(8, isCardFlippedState ? 1.0 : 0.0, 160, 18);
+  springEngine.configure(9, 1.0, 140, 18);
+  setTimeout(() => springEngine.configure(9, 0.0, 90, 16), 260);
+
+  const btnLabel = document.getElementById('vipFlipBtnLabel');
+  if (btnLabel) btnLabel.textContent = isCardFlippedState ? 'FRENTE ↺' : 'GIRAR ↻';
+}
+
 function startVipCard3DEngine() {
   const canvas = document.getElementById('vipCardCanvas');
   if (!canvas) return;
@@ -267,7 +275,6 @@ function startVipCard3DEngine() {
   let width = 0;
   let height = 0;
   let dpr = 1;
-  let isFlipped = false;
 
   function resizeVipCanvas() {
     const parentRect = canvas.parentElement.getBoundingClientRect();
@@ -282,14 +289,16 @@ function startVipCard3DEngine() {
   window.addEventListener('resize', resizeVipCanvas);
 
   canvas.addEventListener('click', () => {
-    isFlipped = !isFlipped;
-    springEngine.configure(8, isFlipped ? 1.0 : 0.0, 160, 18);
-    springEngine.configure(9, 1.0, 140, 18);
-    setTimeout(() => springEngine.configure(9, 0.0, 90, 16), 260);
-
-    const tag = document.getElementById('vipFlipTag');
-    if (tag) tag.textContent = isFlipped ? 'FRENTE ↺' : 'SUCURSALES ↻';
+    toggleVipCardFlip();
   });
+
+  const flipBtn = document.getElementById('vipFlipBtn');
+  if (flipBtn) {
+    flipBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleVipCardFlip();
+    });
+  }
 
   function renderVipFrame(now) {
     requestAnimationFrame(renderVipFrame);
@@ -318,7 +327,7 @@ function startVipCard3DEngine() {
     ctx.rotate(rotY * 0.07);
     ctx.scale(absScaleX, 1);
 
-    // Sombra proyectada del objeto 3D
+    // Sombra del cuerpo 3D
     ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
     ctx.beginPath();
     ctx.roundRect(-cardW / 2 + 6, -cardH / 2 + 10, cardW, cardH, 18);
@@ -326,7 +335,7 @@ function startVipCard3DEngine() {
 
     const isBackFacing = scaleX < 0;
 
-    // Cuerpo de la tarjeta (#FDE202 brillante o Negro Obsidian)
+    // Cuerpo de la tarjeta
     if (!isBackFacing) {
       const frontGrad = ctx.createLinearGradient(-cardW / 2, -cardH / 2, cardW / 2, cardH / 2);
       frontGrad.addColorStop(0, '#FFF258');
@@ -344,7 +353,7 @@ function startVipCard3DEngine() {
     ctx.lineWidth = 2.5;
     ctx.stroke();
 
-    // Arcos concéntricos ornamentales en bajorrelieve
+    // Arcos concéntricos grabados
     ctx.save();
     ctx.clip();
     ctx.strokeStyle = isBackFacing ? 'rgba(253, 226, 2, 0.16)' : 'rgba(0, 0, 0, 0.08)';
@@ -355,7 +364,7 @@ function startVipCard3DEngine() {
       ctx.stroke();
     }
 
-    // Reflejo especular satinado dinámico
+    // Reflejo especular
     const sweepOffset = -cardW * 0.6 + ((rotY * 200 + Math.sin(time * 0.8) * 100) % (cardW * 1.5));
     const sheen = ctx.createLinearGradient(sweepOffset - 40, -cardH / 2, sweepOffset + 40, cardH / 2);
     sheen.addColorStop(0, 'rgba(255,255,255,0)');
@@ -364,7 +373,7 @@ function startVipCard3DEngine() {
     ctx.fillStyle = sheen;
     ctx.fillRect(-cardW / 2, -cardH / 2, cardW, cardH);
 
-    // Tipografía y branding interno
+    // Tipografía grabada
     if (!isBackFacing) {
       ctx.fillStyle = '#000000';
       ctx.font = '800 10.5px "JetBrains Mono", monospace';
@@ -409,7 +418,7 @@ function startVipCard3DEngine() {
 }
 
 /* ==========================================================================
-   6. CAPTURA DE ENTRADAS (POINTER, GYRO Y SCROLL)
+   5. CAPTURA DE ENTRADAS
    ========================================================================== */
 function setupInputListeners() {
   window.addEventListener('pointermove', (event) => {
@@ -438,7 +447,6 @@ function setupInputListeners() {
     });
   }
 
-  // Soporte de giroscopio en móviles sin solicitar permisos invasivos
   if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
     window.addEventListener('deviceorientation', (event) => {
       if (event.gamma === null || event.beta === null) return;
